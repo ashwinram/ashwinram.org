@@ -1,0 +1,76 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/papers/er-95-09.ps",
+        "destination": "/papers/er-95-09.pdf",
+        "type": 301
+      },
+      {
+        "source": "/papers/er-96-04.rtf",
+        "destination": "/papers/er-96-04.pdf",
+        "type": 301
+      },
+      {
+        "source": "/papers/er-98-04.doc",
+        "destination": "/papers/er-98-04.pdf",
+        "type": 301
+      },
+      {
+        "source": "/papers/git-cc-03-01.ps.zip",
+        "destination": "/papers/git-cc-03-01.pdf",
+        "type": 301
+      },
+      {
+        "source": "/papers/git-cc-97-08.ps.Z",
+        "destination": "/papers/git-cc-97-08.pdf",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/papers/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      },
+      {
+        "source": "/api/site-data.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ]
+  }
+}

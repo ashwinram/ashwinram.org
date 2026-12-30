@@ -846,8 +846,13 @@ site_data = {
 with open(OUT_PATH, "w", encoding="utf-8") as f:
     json.dump(site_data, f, ensure_ascii=False, separators=(",", ":"))
 
+PUBLIC_API_PATH = os.path.join(os.path.dirname(PAPERS_DIR), "api", "site-data.json")
+os.makedirs(os.path.dirname(PUBLIC_API_PATH), exist_ok=True)
+with open(PUBLIC_API_PATH, "w", encoding="utf-8") as f:
+    json.dump(site_data, f, ensure_ascii=False, separators=(",", ":"))
+
 print(
-    f"Built {OUT_PATH}: {len(posts)} posts, {len(papers_list)} archived papers, "
+    f"Built {OUT_PATH} and {PUBLIC_API_PATH}: {len(posts)} posts, {len(papers_list)} archived papers, "
     f"{len(pages)} pages, {len(alumni_items)} alumni, "
     f"size={os.path.getsize(OUT_PATH)/1024:.1f} KB"
 )
